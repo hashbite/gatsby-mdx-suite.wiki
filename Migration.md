@@ -1,0 +1,92 @@
+# Gatsby MDX Suite - Migration guide
+
+This writeup helps you to migrate your pre mid-july Gatsby MDX Suite project.
+
+We assume that your project has little to no adjustments to the default setup. Be aware that blindly following these instructions might break your project.
+
+## Core migration
+
+### Reorganize file structure
+
+* delete scripts folder
+* delete `gatsby-browser.js` (if you use custom icons, shadow `gatsby-theme-mdx-suite-base/src/icons`)
+* delete `gatsby-ssr.js`
+* move `icon.svg` & `logo.svg` to `src/gatsby-theme-mdx-suite-base/assets/`
+
+### package.json
+
+* remove `generate-tailwind-config`,`predevelop`,`prebuild` and `postinstall`
+* replace dev script with `"develop": "gatsby develop",`
+
+### dependencies
+
+remove the following:
+
+```sh
+yarn remove @gatsby-mdx-suite/i18n @gatsby-mdx-suite/menu @gatsby-mdx-suite/seo gatsby-theme-mdx-suite i18next @mdx-js/react @babel/node @react-hook/window-size @theme-ui/tailwind babel-preset-gatsby fs-extra gatsby-plugin-react-svg gatsby-plugin-sharp gatsby-plugin-sitemap  gatsby-source-contentful gatsby-transformer-inline-svg gatsby-transformer-sharp gatsby-transformer-sqip react-scrolllock theme-ui nodemon
+```
+
+Add these:
+
+`yarn add gatsby-theme-mdx-suite-core gatsby-theme-mdx-suite-base`
+
+Upgrade the last dependencies:
+
+`yarn upgrade-interactive --latest`
+
+
+### config
+
+* `gatsby-config.js`
+  * replace `gatsby-theme-mdx-suite` with `gatsby-theme-mdx-suite-core`
+  * add `gatsby-theme-mdx-suite-base`
+  * remove: `gatsby-source-contentful`
+  * remove: `gatsby-plugin-react-svg`
+  * remove: `gatsby-transformer-sharp`
+  * remove: `gatsby-transformer-sqip`
+  * remove: `gatsby-transformer-inline-svg`
+  * remove: `gatsby-plugin-sharp`
+  * remove: `gatsby-plugin-sitemap`
+
+* `src/gatsby-theme-ui/components`
+  * add default components: `import defaultComponents from 'gatsby-theme-mdx-suite-base/src/gatsby-plugin-theme-ui/components'`
+  * these are the default components at the moment: `Center, Claim, ColorSet, Column, Columns, CTA, Font, Gap, Grid, Icon, Image, Link, List, ListItem, ResponsiveTextBlock, Section, TextBlock`
+
+### refactorings
+
+#### `src/gatsby-plugin-theme-ui/index.js`
+
+* migrate to require
+* import default: `const themeUiConfig = require('./src/gatsby-plugin-theme-ui')`
+* add `themeUiConfig,` to core theme config
+
+#### imports
+
+* update `const { createPath } = require('@gatsby-mdx-suite/i18n/helpers')` to `const { createPath } = require('@gatsby-mdx-suite/helpers/routing')`
+
+* Replace templates with new ones or update template structure for new queries & context merger
+
+
+## Optional: Blog
+
+* Install `yarn add gatsby-theme-mdx-suite-blog`
+* Add `gatsby-theme-mdx-suite-blog` to `gatsby-config.js`
+* Remove old `<BlogPostListing />` component
+* Remove blog post page creation from `gatsby-node.js`
+* Delete `templates/blog-post.js`
+* Do not overwrite hardcoded blog page with Contentful page:
+
+```js
+// Ensure we do not overwrite out blog post listing
+if (slug === 'blog') {
+  return
+}
+```
+
+## Final 🏁
+
+* Use `npm run lint` to locate broken files / file with old imports
+* Run `depcheck --ignore-dirs '.cache,public' .` and remove old dependencies
+* Run `yarn && yarn upgrade-interactive --latest` to be sure everything is fine & up2date
+* Messy dependencies might even result in shadowing issues and missing MDX components. Clean up your `yarn.lock` via `rm -rdf node_modules yarn.lock && yarn`
+* Run `gatsby clean && npm run develop` for a 100% cold build test
