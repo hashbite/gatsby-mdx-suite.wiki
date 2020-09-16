@@ -49,6 +49,7 @@ Upgrade the last dependencies:
   * remove: `gatsby-transformer-inline-svg`
   * remove: `gatsby-plugin-sharp`
   * remove: `gatsby-plugin-sitemap`
+  * add: `const themeUiConfig = require('./src/gatsby-plugin-theme-ui')` and add `themeUiConfig,` to the options of `gatsby-theme-mdx-suite-core`
 
 * `src/gatsby-theme-ui/components`
   * add default components: `import defaultComponents from 'gatsby-theme-mdx-suite-base/src/gatsby-plugin-theme-ui/components'`
