@@ -23,7 +23,9 @@ We assume that your project has little to no adjustments to the default setup. B
 remove the following:
 
 ```sh
-yarn remove @gatsby-mdx-suite/i18n @gatsby-mdx-suite/menu @gatsby-mdx-suite/seo gatsby-theme-mdx-suite i18next @mdx-js/react @babel/node @react-hook/window-size @theme-ui/tailwind babel-preset-gatsby fs-extra gatsby-plugin-react-svg gatsby-plugin-sharp gatsby-plugin-sitemap  gatsby-source-contentful gatsby-transformer-inline-svg gatsby-transformer-sharp gatsby-transformer-sqip react-scrolllock theme-ui nodemon
+yarn remove @gatsby-mdx-suite/i18n @gatsby-mdx-suite/menu @gatsby-mdx-suite/seo gatsby-theme-mdx-suite i18next @mdx-js/react @babel/node @react-hook/window-size @theme-ui/tailwind babel-preset-gatsby fs-extra gatsby-plugin-react-svg gatsby-plugin-sharp gatsby-plugin-sitemap  gatsby-source-contentful gatsby-transformer-inline-svg gatsby-transformer-sharp gatsby-transformer-sqip react-scrolllock theme-ui
+
+yarn remove @babel/core  gatsby-transformer-video rimraf nodemon
 ```
 
 Add these:
