@@ -68,6 +68,10 @@ Upgrade the last dependencies:
 
 * Replace templates with new ones or update template structure for new queries & context merger
 
+* Replace `@gatsby-mdx-suite/i18n/helpers` with `@gatsby-mdx-suite/helpers/routing`
+
+* Replace `'@gatsby-mdx-suite/menu` with `'gatsby-theme-mdx-suite-base/src/components/menu`
+
 
 ## Optional: Blog
 
