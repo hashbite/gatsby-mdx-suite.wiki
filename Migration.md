@@ -65,6 +65,8 @@ Upgrade the last dependencies:
 * import default: `const themeUiConfig = require('./src/gatsby-plugin-theme-ui')`
 * add `themeUiConfig,` to core theme config
 
+* move the projects custom `layout.js` to `src/gatsby-theme-mdx-suite-base/components/layout/layout.js`
+
 #### imports
 
 * update `const { createPath } = require('@gatsby-mdx-suite/i18n/helpers')` to `const { createPath } = require('@gatsby-mdx-suite/helpers/routing')`
