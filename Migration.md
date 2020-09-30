@@ -59,13 +59,14 @@ Upgrade the last dependencies:
 
 ### refactorings
 
+* move the projects custom `layout.js` to `src/gatsby-theme-mdx-suite-base/components/layout/layout.js`
+
 #### `src/gatsby-plugin-theme-ui/index.js`
 
 * migrate to require
 * import default: `const themeUiConfig = require('./src/gatsby-plugin-theme-ui')`
 * add `themeUiConfig,` to core theme config
-
-* move the projects custom `layout.js` to `src/gatsby-theme-mdx-suite-base/components/layout/layout.js`
+* `sizes` is now called `spacing` and all values are camel case
 
 #### imports
 
