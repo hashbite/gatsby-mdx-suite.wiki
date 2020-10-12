@@ -2,6 +2,7 @@
 
 * src/gatsby-plugin-theme-ui/components.js -> src/gatsby-theme-mdx-suite-core/components.js
 * src/gatsby-plugin-theme-ui/index.js & tailwind.config.js
+* Reenable `tailwind.config.js` in `.gitignore`
 * remove lodash & theme-ui leftovers
 * gatsby-config.js: `const themeUiConfig = require('./src/gatsby-plugin-theme-ui')` -> `const themeConfig = require('./tailwind.config.js')`
 * `theme.fonts` -> `theme.fontFamily`
