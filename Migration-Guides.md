@@ -12,6 +12,7 @@
 * Remove unused dependencies. https://www.npmjs.com/package/depcheck can help.
 * `font-heading` -> `font-headline`
 * Convert color palette arrays to objects
+* Test if tailwind would compile our config: `npx tailwindcss build -c tailwind.config.js -o bar.css`
 
 ### `components.js`:
 
