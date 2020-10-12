@@ -11,6 +11,7 @@
 * All theme config values are now kebab-case instead of camelCase
 * Remove unused dependencies. https://www.npmjs.com/package/depcheck can help.
 * `font-heading` -> `font-headline`
+* Convert color palette arrays to objects
 
 ### `components.js`:
 
