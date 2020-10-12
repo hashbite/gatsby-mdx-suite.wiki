@@ -1,6 +1,4 @@
-# Gatsby MDX Suite - Migration guide
-
-# Mid October - theme-ui removal
+# Mid October 2020 - theme-ui removal
 
 * src/gatsby-plugin-theme-ui/components.js -> src/gatsby-theme-mdx-suite-core/components.js
 * src/gatsby-plugin-theme-ui/index.js & tailwind.config.js
@@ -88,7 +86,7 @@ module.exports = config
 +  if (!breakpoints.md) {
 ```
 
-# Pre August
+# Pre August 2020 - Project restructuring
 
 This writeup helps you to migrate your pre mid-july Gatsby MDX Suite project.
 
