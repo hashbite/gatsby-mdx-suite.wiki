@@ -7,7 +7,7 @@
 * `theme.fonts` -> `theme.fontFamily`
 * Remove all `import { Styled } from 'theme-ui'` and replace with `styled.h1` and so on
 * All theme config values are now kebab-case instead of camelCase
-
+* Remove unused dependencies. https://www.npmjs.com/package/depcheck can help.
 
 ### Example `tailwind.config.js` config
 
