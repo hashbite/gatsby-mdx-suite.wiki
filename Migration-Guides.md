@@ -10,7 +10,14 @@
 * Remove all `import { Styled } from 'theme-ui'` and replace with `styled.h1` and so on
 * All theme config values are now kebab-case instead of camelCase
 * Remove unused dependencies. https://www.npmjs.com/package/depcheck can help.
+* `font-heading` -> `font-headline`
 
+### `components.js`:
+
+```diff
+-import defaultComponents from 'gatsby-theme-mdx-suite-base/src/gatsby-plugin-theme-ui/components'
++import defaultComponents from 'gatsby-theme-mdx-suite-base/src/gatsby-theme-mdx-suite-core/components'
+```
 ### Example `tailwind.config.js` config
 
 ```js
