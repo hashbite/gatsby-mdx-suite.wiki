@@ -1,5 +1,95 @@
 # Gatsby MDX Suite - Migration guide
 
+# Mid October - theme-ui removal
+
+* src/gatsby-plugin-theme-ui/components.js -> src/gatsby-theme-mdx-suite-core/components.js
+* src/gatsby-plugin-theme-ui/index.js & tailwind.config.js
+* remove lodash & theme-ui leftovers
+* gatsby-config.js: `const themeUiConfig = require('./src/gatsby-plugin-theme-ui')` -> `const themeConfig = require('./tailwind.config.js')`
+* `theme.fonts` -> `theme.fontFamily`
+* Remove all `import { Styled } from 'theme-ui'` and replace with `styled.h1` and so on
+* All theme config values are now kebab-case instead of camelCase
+
+
+### Example `tailwind.config.js` config
+
+```js
+const plugin = require('tailwindcss/plugin')
+
+const merge = require('deepmerge')
+const defaultTheme = require('gatsby-theme-mdx-suite-base/tailwind.config.js')
+const defaultTailwindTheme = require('gatsby-theme-mdx-suite-core/src/tailwind.default.config')
+
+// Extend default theme
+const config = merge(defaultTheme, {
+  theme: {
+    extend: {
+      spacing: {
+        'grid-gap': defaultTailwindTheme.spacing['8'],
+        'content-gap': defaultTailwindTheme.spacing['8'],
+        'content-column': '1280px',
+      },
+      colors: {
+        background: 'transparent',
+        'root-background': 'white',
+        primary: '##c0ffee',
+        sets: {
+          'my-special-color-set': {
+            background: '#bada55'
+          }
+        },
+      },
+    },
+  },
+  plugins: [
+    // Overwrite global html elements
+    plugin(function ({ addBase, config }) {
+      addBase({
+        h1: {
+          fontWeight: config('theme.fontWeight.bold'),
+        },
+        h2: {
+          color: 'tomato',
+        },
+      })
+    }),
+  ],
+})
+
+// Overwrite config values
+config.theme.extend.fontFamily.headline = [
+  'Comic Sans MS',
+  ...defaultTailwindTheme.fontFamily.sans,
+]
+
+module.exports = config
+```
+
+
+### Theme config is now done via `emotion-theming`
+
+```diff
+-import { useThemeUI } from 'theme-ui'
++import { useTheme } from 'emotion-theming'
+
+-  const { theme } = useThemeUI()
++  const theme = useTheme()
+```
+
+### Breakpoints are now done via our own hook
+```diff
+-import { useBreakpointIndex } from '@theme-ui/match-media'
++import { useBreakpoint } from '@gatsby-mdx-suite/helpers/hooks/use-breakpoint'
+
+-  const currentBreakpoint = useBreakpointIndex()
++  const breakpoints = useBreakpoint()
+
+-  if (currentBreakpoint === 0) {
++  if (!breakpoints.md) {
+```
+
+# Pre August
+
 This writeup helps you to migrate your pre mid-july Gatsby MDX Suite project.
 
 We assume that your project has little to no adjustments to the default setup. Be aware that blindly following these instructions might break your project.
