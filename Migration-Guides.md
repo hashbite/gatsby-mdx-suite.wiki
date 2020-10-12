@@ -11,7 +11,7 @@
 * All theme config values are now kebab-case instead of camelCase
 * Remove unused dependencies. https://www.npmjs.com/package/depcheck can help.
 * `font-heading` -> `font-headline`
-* Convert color palette arrays to objects
+* Convert color palette arrays to objects, also make sure to access colors now via `blue['500']` or use `selectColor()` helper
 * Test if tailwind would compile our config: `npx tailwindcss build -c tailwind.config.js -o bar.css`
 
 ### `components.js`:
