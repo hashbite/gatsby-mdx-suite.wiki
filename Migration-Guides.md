@@ -6,8 +6,14 @@
 * `layout.js`: Remove `<Styled.root>`& `<Global/>`. If you still need some of the styles, move them to css/tailwind base config
 * gatsby-config.js: `const themeUiConfig = require('./src/gatsby-plugin-theme-ui')` -> `const themeConfig = require('./tailwind.config.js')`
 * Remove all `import { Styled } from 'theme-ui'` and replace with `styled.h1` and so on
-* remove lodash & theme-ui leftovers
-* Remove unused dependencies. https://www.npmjs.com/package/depcheck can help.
+
+
+### `components.js`:
+
+```diff
+-import defaultComponents from 'gatsby-theme-mdx-suite-base/src/gatsby-plugin-theme-ui/components'
++import defaultComponents from 'gatsby-theme-mdx-suite-base/src/gatsby-theme-mdx-suite-core/components'
+```
 
 ## Change theme config and context structure
 
@@ -18,13 +24,37 @@
 * Convert color palette arrays to objects, also make sure to access colors now via `blue['500']` or use `selectColor()` helper
 * Test if tailwind would compile our config: `npx tailwindcss build -c tailwind.config.js -o bar.css`
 
-### `components.js`:
+
+### Theme config is now done via `emotion-theming`
 
 ```diff
--import defaultComponents from 'gatsby-theme-mdx-suite-base/src/gatsby-plugin-theme-ui/components'
-+import defaultComponents from 'gatsby-theme-mdx-suite-base/src/gatsby-theme-mdx-suite-core/components'
+-import { useThemeUI } from 'theme-ui'
++import { useTheme } from 'emotion-theming'
+
+-  const { theme } = useThemeUI()
++  const theme = useTheme()
 ```
-### Example `tailwind.config.js` config
+
+### Breakpoints are now done via our own hook
+
+```diff
+-import { useBreakpointIndex } from '@theme-ui/match-media'
++import { useBreakpoint } from '@gatsby-mdx-suite/helpers/hooks/use-breakpoint'
+
+-  const currentBreakpoint = useBreakpointIndex()
++  const breakpoints = useBreakpoint()
+
+-  if (currentBreakpoint === 0) {
++  if (!breakpoints.md) {
+```
+
+### Reorganize dependencies
+
+* remove lodash & theme-ui leftovers
+* Add deepmerge, i18next, plugin-mdx, ... to peer dependencies
+* Remove unused dependencies. https://www.npmjs.com/package/depcheck can help.
+
+## Example `tailwind.config.js` config
 
 ```js
 const plugin = require('tailwindcss/plugin')
@@ -79,27 +109,6 @@ module.exports = config
 ```
 
 
-### Theme config is now done via `emotion-theming`
-
-```diff
--import { useThemeUI } from 'theme-ui'
-+import { useTheme } from 'emotion-theming'
-
--  const { theme } = useThemeUI()
-+  const theme = useTheme()
-```
-
-### Breakpoints are now done via our own hook
-```diff
--import { useBreakpointIndex } from '@theme-ui/match-media'
-+import { useBreakpoint } from '@gatsby-mdx-suite/helpers/hooks/use-breakpoint'
-
--  const currentBreakpoint = useBreakpointIndex()
-+  const breakpoints = useBreakpoint()
-
--  if (currentBreakpoint === 0) {
-+  if (!breakpoints.md) {
-```
 
 # Pre August 2020 - Project restructuring
 
