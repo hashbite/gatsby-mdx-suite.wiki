@@ -4,12 +4,15 @@
 * src/gatsby-plugin-theme-ui/index.js & tailwind.config.js
 * Reenable `tailwind.config.js` in `.gitignore`
 * `layout.js`: Remove `<Styled.root>`& `<Global/>`. If you still need some of the styles, move them to css/tailwind base config
-* remove lodash & theme-ui leftovers
 * gatsby-config.js: `const themeUiConfig = require('./src/gatsby-plugin-theme-ui')` -> `const themeConfig = require('./tailwind.config.js')`
-* `theme.fonts` -> `theme.fontFamily`
 * Remove all `import { Styled } from 'theme-ui'` and replace with `styled.h1` and so on
-* All theme config values are now kebab-case instead of camelCase
+* remove lodash & theme-ui leftovers
 * Remove unused dependencies. https://www.npmjs.com/package/depcheck can help.
+
+## Change theme config and context structure
+
+* All theme config values are now kebab-case instead of camelCase
+* `theme.fonts` -> `theme.fontFamily`
 * `font-heading` -> `font-headline`
 * `theme.breakpoints[0]` -> `theme.screens.sd`
 * Convert color palette arrays to objects, also make sure to access colors now via `blue['500']` or use `selectColor()` helper
