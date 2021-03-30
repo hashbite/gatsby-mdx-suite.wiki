@@ -5,7 +5,7 @@
 1. delete any `privacy-manager` files if they got shadowed in your project
 1. clean up `gatsby-config.js` base theme config and remove privacy config. Add missing integrations if needed to `./src/consent-manager.js` 
 1. check if any components prototype does define a `.privacy` property. Migrate it to new consent-manager pattern. (Just renames atm)
-1. ensure that `PrivacyShield` from consent-manager packe is used
+1. ensure that `PrivacyShield` from consent-manager package is used
 
 # Mid October 2020 - theme-ui removal
 
