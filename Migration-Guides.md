@@ -1,3 +1,12 @@
+# Q1 2021 - consent manager
+
+1. create `./src/consent-manager.js` based on https://github.com/axe312ger/gatsby-mdx-suite/blob/master/examples/full/src/consent-manager.js
+1. `yarn add @consent-manager/core @consent-manager/integration-matomo @consent-manager/interface-default`
+1. delete any `privacy-manager` files if they got shadowed in your project
+1. clean up `gatsby-config.js` base theme config and remove privacy config. Add missing integrations if needed to `./src/consent-manager.js` 
+1. check if any components prototype does define a `.privacy` property. Migrate it to new consent-manager pattern. (Just renames atm)
+1. ensure that `PrivacyShield` from consent-manager packe is used
+
 # Mid October 2020 - theme-ui removal
 
 * src/gatsby-plugin-theme-ui/components.js -> src/gatsby-theme-mdx-suite-core/components.js
